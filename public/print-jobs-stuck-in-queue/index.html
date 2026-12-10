@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print jobs stuck in the queue | Printer Explained</title>
+<meta name="description" content="Print jobs that will not print or delete: how to clear the print queue and restart the Print Spooler in Windows 11, and what to do on a Mac.">
+<link rel="canonical" href="https://printerexplained.com/print-jobs-stuck-in-queue/">
+<meta name="robots" content="noindex, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Printer Explained">
+<meta property="og:title" content="Print jobs stuck in the queue | Printer Explained">
+<meta property="og:description" content="Print jobs that will not print or delete: how to clear the print queue and restart the Print Spooler in Windows 11, and what to do on a Mac.">
+<meta property="og:url" content="https://printerexplained.com/print-jobs-stuck-in-queue/">
+<meta property="og:image" content="https://printerexplained.com/assets/img/og.jpg">
+<meta name="theme-color" content="#F6F1E7">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/fraunces-roman.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=0a7fc8d6">
+<script src="/assets/js/site.js?v=0a7fc8d6" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="preview-bar">Preview build: the publisher’s legal name and address are not filled in yet. This site is not ready to go live.</p>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/" aria-label="Printer Explained home"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 3h18l10 10v20H20l-8 6v-6H7z" fill="#5A2D52"/><path d="M25 3v10h10z" fill="#F1C6B5"/><path d="M12 17h15M12 23h10" stroke="#F6F1E7" stroke-width="2.6" stroke-linecap="round"/></svg><span class="brand-name">Printer <em>Explained</em></span></a>
+<nav class="nav nav-desktop" aria-label="Main"><a href="/guides/" aria-current="page">All guides</a><a href="/official-websites/">Official websites</a><a href="/about/">About</a><a href="/contact/">Contact</a><a class="nav-cta" href="/#decoder">Decode a message</a></nav>
+<details class="menu"><summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</summary><nav class="nav" aria-label="Main menu"><a href="/guides/" aria-current="page">All guides</a><a href="/official-websites/">Official websites</a><a href="/about/">About</a><a href="/contact/">Contact</a><a class="nav-cta" href="/#decoder">Decode a message</a></nav></details>
+</div></header>
+<main id="main">
+<article>
+<section class="g-hero"><div class="wrap">
+<div class="g-hero-grid">
+<div class="g-hero-copy rv">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/#fixing-a-problem">Fixing a problem</a> / Print jobs stuck in the queue</nav>
+<p class="g-tag">Guide 13 · Fixing a problem</p>
+<h1>Print jobs stuck in the queue</h1>
+<p class="g-intro">Every page you print waits in a line called the print queue. If the job at the front fails, everything behind it waits, and new jobs just join the line. Clearing the queue and restarting the part of the computer that runs it gets things moving again.</p>
+<p class="g-meta">Published by [PUBLISHER LEGAL NAME] · First published <time datetime="2026-12-11">December 11, 2026</time> · Last updated <time datetime="2026-12-11">December 11, 2026</time> · About 4 minutes to read</p>
+</div>
+<figure class="g-figure rv"><img src="/assets/img/card-driver-900.jpg" srcset="/assets/img/card-driver-480.jpg 480w, /assets/img/card-driver-900.jpg 900w" sizes="(min-width: 1000px) 480px, 100vw" width="900" height="600" alt="A laptop on a wooden desk beside a mug and a notebook" loading="eager" decoding="async"><figcaption><span>One stuck job holds up every job behind it</span></figcaption></figure>
+</div>
+<nav class="toc rv" aria-label="On this page"><span class="toc-label">On this page:</span><a href="#for-you">Is this for you?</a><a href="#first">Try this first</a><a href="#steps">The 6 steps</a><a href="#not-worked">If that did not work</a><a href="#stop">When to stop</a><a href="#faq">Questions</a></nav>
+</div></section>
+<section class="trio" id="for-you"><div class="wrap">
+<div class="trio-card blush rv"><h2>This guide is for you if</h2><ul><li>jobs show as printing or waiting and never finish</li><li>you cannot cancel or delete a job</li><li>new print jobs pile up behind an old one</li></ul></div>
+<div class="trio-card cream rv" id="before"><h2>Before you start</h2><ul><li>Save your open documents. One step restarts the computer.</li><li>Make sure the printer is on, with paper loaded.</li><li>Clear any error shown on the printer’s own screen first.</li></ul></div>
+<div class="trio-card plum on-dark rv" id="first"><h2>Try this first</h2><p>Turn the printer off, wait 30 seconds and turn it on again. A printer that was waiting for attention may release the job as soon as it restarts.</p></div>
+</div></section>
+<section class="steps" id="steps"><div class="wrap">
+<div class="steps-head rv"><h2 class="h2">The six steps</h2><fieldset class="os-pick"><legend>Show steps for</legend><input type="radio" name="os" id="os-win" checked><label for="os-win">Windows 11</label><input type="radio" name="os" id="os-mac"><label for="os-mac">Mac</label></fieldset></div>
+<ol class="step-list">
+<li class="step rv"><span class="step-num" aria-hidden="true">1</span><div class="step-body"><h3>Open the print queue</h3><p class="os os-win"><span class="os-name">Windows 11</span>Open <strong>Settings › Bluetooth &amp; devices › Printers &amp; scanners</strong>, select your printer and choose <strong>Open print queue</strong>.</p><p class="os os-mac"><span class="os-name">Mac</span>Open <strong>System Settings › Printers &amp; Scanners</strong>, select your printer and open its <strong>Printer Queue</strong>.</p></div></li>
+<li class="step rv"><span class="step-num" aria-hidden="true">2</span><div class="step-body"><h3>Cancel the jobs</h3><p class="os os-win"><span class="os-name">Windows 11</span>Select the <strong>…</strong> menu and choose <strong>Cancel all</strong>. Wait a few seconds for the list to empty.</p><p class="os os-mac"><span class="os-name">Mac</span>Select the job that shows an error and click <strong>Delete Job</strong>. If the queue is paused, click <strong>Resume</strong>.</p></div></li>
+<li class="step rv"><span class="step-num" aria-hidden="true">3</span><div class="step-body"><h3>Restart the printing service</h3><p class="os os-win"><span class="os-name">Windows 11</span>Type <strong>services</strong> in the taskbar search box and open <strong>Services</strong>. Scroll to <strong>Print Spooler</strong>, right-click it and choose <strong>Restart</strong>.</p><p class="os os-mac"><span class="os-name">Mac</span>Restart the Mac to restart its printing system.</p></div></li>
+</ol>
+</div></section>
+<section class="steps" aria-label="Steps 4 to 6"><div class="wrap">
+<ol class="step-list" start="4">
+<li class="step rv"><span class="step-num" aria-hidden="true">4</span><div class="step-body"><h3>Restart the computer</h3><p>If jobs still will not clear, restart the computer. With the queue empty, restart the printer too.</p></div></li>
+<li class="step rv"><span class="step-num" aria-hidden="true">5</span><div class="step-body"><h3>Print one small job</h3><p>Print a single page before sending anything large. If it prints, send your other documents one at a time.</p></div></li>
+<li class="step rv"><span class="step-num" aria-hidden="true">6</span><div class="step-body"><h3>If it sticks again, add the printer afresh</h3><p>Remove the printer and add it again. Follow <a href="/add-printer-windows-11/">Add a printer in Windows 11</a> or <a href="/add-printer-mac/">Add a printer on a Mac</a>.</p></div></li>
+</ol>
+</div></section>
+<section class="after" id="not-worked"><div class="wrap">
+<div class="after-list rv"><h2 class="h2-s">If that did not work</h2><ul><li>Print the document that stuck from another app, or save it as a PDF and print that.</li><li>Split a very long document into smaller parts.</li><li>Check the printer has not gone offline: see <a href="/printer-offline/">Printer says offline</a>.</li></ul></div>
+<div class="stop-box rv" id="stop"><p class="stop-tag"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z"/><path d="M12 8v5M12 16.5v.5"/></svg>When to stop</p><h2>Go to the manufacturer’s website if:</h2><ul><li>the printer stops partway through every job with an error code</li><li>the printer’s own test page will not print from its control panel</li><li>the queue jams again straight after you add the printer afresh, with any document</li></ul><p>Find the maker’s web address in the printer’s manual, on the box or on our <a href="/official-websites/">official websites page</a>. Use only the contact details shown on that official site.</p></div>
+</div></section>
+<section class="qa" id="faq"><div class="wrap">
+<div class="qa-faq rv"><h2 class="h2-s">Questions</h2>
+<details class="faq" open><summary>What is the Print Spooler?</summary><p>It is the Windows service that holds print jobs and hands them to the printer one at a time. Restarting it clears a queue that has frozen.</p></details>
+<details class="faq"><summary>Will I lose my documents if I cancel the queue?</summary><p>No. Canceling removes only the waiting print jobs. Your files stay as they are and can be printed again.</p></details>
+<details class="faq"><summary>Why does one document keep getting stuck?</summary><p>A very large file, a damaged file or an unusual font can stall a job. Saving it as a PDF and printing the PDF often gets around it.</p></details>
+</div>
+<div class="qa-rel rv" id="related"><h2 class="h2-s">Related guides</h2>
+<ul class="rel-list">
+<li><a class="rel-card" href="/nothing-prints/"><span>Guide 12</span><strong>Nothing happens when you press Print</strong></a></li>
+<li><a class="rel-card" href="/printer-offline/"><span>Guide 11</span><strong>Printer says “offline”</strong></a></li>
+<li><a class="rel-card" href="/driver-is-unavailable/"><span>Guide 18</span><strong>“Driver is unavailable” in Windows</strong></a></li>
+</ul></div>
+</div></section>
+<section class="about-guide" aria-label="About this guide"><div class="wrap rv">
+<p><strong>About this guide.</strong> Written and published by [PUBLISHER LEGAL NAME], an independent publisher not connected to any printer maker. Setting names follow Windows 11 and current versions of macOS, iOS, Android and ChromeOS. First published <time datetime="2026-12-11">December 11, 2026</time>; last updated <time datetime="2026-12-11">December 11, 2026</time>.</p>
+<p>Spotted a mistake? <a href="/contact/">Report it</a> and name the step.</p>
+</div></section>
+</article>
+</main>
+<footer class="site-footer on-dark"><div class="wrap">
+<div class="foot-top">
+<div class="foot-brand">
+<a class="brand" href="/" aria-label="Printer Explained home"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 3h18l10 10v20H20l-8 6v-6H7z" fill="#F1C6B5"/><path d="M25 3v10h10z" fill="#F6F1E7"/><path d="M12 17h15M12 23h10" stroke="#5A2D52" stroke-width="2.6" stroke-linecap="round"/></svg><span class="brand-name">Printer <em>Explained</em></span></a>
+<p class="foot-tag">Written printer guides in plain English. Free to read, for any brand.</p>
+<p class="foot-pub"><strong>Published by [PUBLISHER LEGAL NAME]</strong><br>
+[PUBLISHER ADDRESS]<br>
+Email: contact@printerexplained.com<br>
+Telephone: None</p>
+</div>
+<nav class="foot-nav" aria-label="Guides"><h2>Guides</h2><ul><li><a href="/guides/#setting-up">Setting up</a></li><li><a href="/guides/#fixing-a-problem">Fixing a problem</a></li><li><a href="/guides/">All 20 guides</a></li><li><a href="/official-websites/">Official websites</a></li></ul></nav>
+<nav class="foot-nav" aria-label="This site"><h2>This site</h2><ul><li><a href="/about/">About the publisher</a></li><li><a href="/about/#paid-for">How the site is paid for</a></li><li><a href="/about/#standards">Editorial standards</a></li><li><a href="/contact/">Suggest a guide or report an error</a></li></ul></nav>
+<nav class="foot-nav" aria-label="Policies"><h2>Policies</h2><ul><li><a href="/disclaimer/">Disclaimer</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/privacy-policy/#choices">Your privacy choices</a></li><li><a href="/terms-of-service/">Terms of Service</a></li></ul></nav>
+</div>
+<div class="foot-legal">
+<p><strong>Independence statement:</strong> Printer Explained is an independent publisher of written guides. It is not affiliated with, approved by or paid by any printer manufacturer. Brand and product names are used only to say which printers a guide covers and belong to their owners.</p>
+<p>We never phone readers, never ask for payment and never ask to connect to your computer or printer. For drivers, warranty or repairs, use your printer maker’s own website.</p>
+<p>© 2026 [PUBLISHER LEGAL NAME]. All rights reserved.</p>
+</div>
+</div></footer>
+</body>
+</html>

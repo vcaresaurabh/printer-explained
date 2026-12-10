@@ -1,0 +1,84 @@
+# Printer Explained — Apache settings. tools/build.py copies this file to
+# public/.htaccess and fills in the domain.
+#
+# What it does, and nothing more:
+#   1. Sends every visitor to one address: https://{{DOMAIN}} (a single redirect).
+#   2. Adds security headers, including a Content Security Policy.
+#   3. Sets caching and compression.
+#
+# There are NO rules based on browser type (User-Agent), referrer or country.
+# Every visitor and every crawler, including Google's AdsBot, gets the same pages.
+
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddDefaultCharset UTF-8
+
+# ----------------------------------------------------------------------------
+# 1. One address: HTTPS, no "www". Each rule goes straight to the final address,
+#    so no visitor is redirected more than once.
+#    Safe behind Cloudflare: X-Forwarded-Proto shows the visitor is already on
+#    HTTPS, so there is no redirect loop.
+#    Other host names (for example a temporary address from your host) are left
+#    alone so that you can test before the domain points here.
+# ----------------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  RewriteCond %{HTTP_HOST} ^(www\.)?{{DOMAIN_RE}}$ [NC]
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+  RewriteRule ^ https://{{DOMAIN}}%{REQUEST_URI} [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^www\.{{DOMAIN_RE}}$ [NC]
+  RewriteRule ^ https://{{DOMAIN}}%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+# ----------------------------------------------------------------------------
+# 2. Security headers
+# ----------------------------------------------------------------------------
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=(), usb=()"
+  Header always set Strict-Transport-Security "max-age=31536000"
+
+  # Content Security Policy.
+  # By default the site loads everything from itself ('self') and nothing else.
+  # The Google hosts below are used only when a Tag Manager ID is set in
+  # assets/js/site.js and the visitor has not opted out. They follow Google's
+  # own list: https://developers.google.com/tag-platform/security/guides/csp
+  # (Tag Manager, Google Ads conversions and remarketing, Google Analytics,
+  # and Tag Manager preview mode).
+  # Inline scripts and eval are NOT allowed, so "Custom HTML" tags and custom
+  # JavaScript variables in Tag Manager will not run. That is on purpose: use
+  # Google's built-in tag types only.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://tagmanager.google.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com; style-src 'self' https://www.googletagmanager.com https://tagmanager.google.com https://fonts.googleapis.com; img-src 'self' data: https://www.googletagmanager.com https://ssl.gstatic.com https://www.gstatic.com https://www.googleadservices.com https://pagead2.googlesyndication.com https://*.g.doubleclick.net https://*.google-analytics.com https://*.google.com https://*.google.ca https://*.google.co.uk https://*.google.com.au https://*.google.co.in; connect-src 'self' https://www.googletagmanager.com https://www.googleadservices.com https://pagead2.googlesyndication.com https://ad.doubleclick.net https://*.g.doubleclick.net https://*.google-analytics.com https://*.google.com https://*.google.ca https://*.google.co.uk https://*.google.com.au https://*.google.co.in; frame-src https://www.googletagmanager.com https://td.doubleclick.net; font-src 'self' data: https://fonts.gstatic.com; form-action 'self'; base-uri 'self'; frame-ancestors 'self'; object-src 'none'"
+</IfModule>
+
+# ----------------------------------------------------------------------------
+# 3. Caching and compression
+# ----------------------------------------------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 10 minutes"
+  ExpiresByType text/html "access plus 10 minutes"
+  ExpiresByType text/css "access plus 30 days"
+  ExpiresByType text/javascript "access plus 30 days"
+  ExpiresByType application/javascript "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/x-icon "access plus 30 days"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType font/woff2 .woff2
+  AddType image/svg+xml .svg
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/xml text/xml image/svg+xml text/plain
+</IfModule>
