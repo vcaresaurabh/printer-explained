@@ -1,4 +1,4 @@
-# Printer Explained — Apache settings. tools/build.py copies this file to
+# Print Assist Guide — Apache settings. tools/build.py copies this file to
 # public/.htaccess and fills in the domain.
 #
 # What it does, and nothing more:

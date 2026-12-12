@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build printerexplained.com into public/.
+"""Build printassistguide.com into public/.
 
     python3 tools/build.py
 
@@ -179,14 +179,14 @@ def header(active):
     links = nav_links(active)
     return (
         '<header class="site-header"><div class="wrap">\n'
-        '<a class="brand" href="/" aria-label="Printer Explained home">%s<span class="brand-name">Printer <em>Explained</em></span></a>\n'
+        '<a class="brand" href="/" aria-label="Print Assist Guide home">%s<span class="brand-name">Print Assist <em>Guide</em></span></a>\n'
         '<nav class="nav nav-desktop" aria-label="Main">%s</nav>\n'
-        '<details class="menu"><summary>%sMenu</summary><nav class="nav" aria-label="Main menu">%s</nav></details>\n'
+        '<details class="menu"><summary>%s<span class="menu-word">Menu</span></summary><nav class="nav" aria-label="Main menu">%s</nav></details>\n'
         '</div></header>\n' % (logo(40), links, icon("menu", 18), links)
     )
 
 
-INDEPENDENCE = ("Printer Explained is an independent publisher of written guides. It is not affiliated with, "
+INDEPENDENCE = ("Print Assist Guide is an independent publisher of written guides. It is not affiliated with, "
                 "approved by or paid by any printer manufacturer.")
 
 
@@ -203,7 +203,7 @@ def footer():
     return (
         '<footer class="site-footer on-dark"><div class="wrap">\n<div class="foot-top">\n'
         '<div class="foot-brand">\n'
-        '<a class="brand" href="/" aria-label="Printer Explained home">%s<span class="brand-name">Printer <em>Explained</em></span></a>\n'
+        '<a class="brand" href="/" aria-label="Print Assist Guide home">%s<span class="brand-name">Print Assist <em>Guide</em></span></a>\n'
         '<p class="foot-tag">Written printer guides in plain English. Free to read, for any brand.</p>\n'
         '<p class="foot-pub"><strong>Published by %s</strong><br>\n%s<br>\nEmail: %s<br>\nTelephone: None</p>\n'
         '</div>\n' % (logo(38, dark=True), T(PUB), T(ADDR), C.CONTACT_EMAIL)
@@ -389,20 +389,20 @@ def home():
     who = (
         '<section class="who"><div class="wrap">\n<div class="who-left rv">\n'
         '<h2 class="h2">Who publishes this site</h2>\n'
-        '<div class="who-intro">%s<p>Printer Explained is an independent publisher of written guides. It is not connected to, '
+        '<div class="who-intro">%s<p>Print Assist Guide is an independent publisher of written guides. It is not connected to, '
         'approved by or paid by any printer maker. The publisher pays for the writing and the hosting.</p></div>\n'
         '<p class="pub-box">%s</p>\n'
         '<p><a class="more-link" href="/about/">More about the publisher and our editorial standards</a></p>\n'
         '</div>\n<div class="who-right rv">\n<h2 class="sr-only">Common questions</h2>\n'
         % (img("card-nothing", "A person reading printed pages at a desk beside a printer", "150px"), publisher_block())
-        + faq_item("Is this my printer maker's website?", "No. Printer Explained is an independent publisher. Brand names appear only so you can tell whether a guide fits your printer. For warranty, repairs or official drivers, use your maker's own website.", True)
+        + faq_item("Is this my printer maker's website?", "No. Print Assist Guide is an independent publisher. Brand names appear only so you can tell whether a guide fits your printer. For warranty, repairs or official drivers, use your maker's own website.", True)
         + faq_item("Can you help me by phone, chat or remote access?", "No. We publish written guides only. We do not offer help by phone, chat, email or remote access, and we never will.")
         + faq_item("How is the site paid for?", "The publisher pays for it. We advertise the site on Google so that people can find the guides. We sell nothing and take no money from manufacturers.")
         + faq_item("I found a mistake in a guide. What should I do?", "Please tell us on the [contact page](/contact/). Name the guide and the step. We check every report and correct the guide if needed.")
         + '</div>\n</div></section>\n'
     )
 
-    page("/", "Printer Explained: printer guides in plain English",
+    page("/", "Print Assist Guide: printer guides in plain English",
          "Free, independent printer guides in plain English. Twenty step-by-step guides for setting up a printer and fixing common problems. No calls, no fees.",
          hero + decoder + ways + how + caution + who, active="home")
 
@@ -446,7 +446,7 @@ def guides_index():
         '</div></section>\n' % RESOURCES_PATH
     )
     page("/guides/", "All 20 printer guides",
-         "All 20 Printer Explained guides in one place: ten for setting up a printer and ten for fixing common printing problems.",
+         "All 20 Print Assist Guide guides in one place: ten for setting up a printer and ten for fixing common printing problems.",
          body, active="guides")
 
 
@@ -595,12 +595,12 @@ def about():
     body = (
         '<section class="about-hero"><div class="wrap">\n<div class="about-hero-copy rv">%s'
         '<h1 class="h1">A small library of printer guides, <span class="hl">written to be followed</span>.</h1>'
-        '<p>Printer Explained publishes free, written guides for common printer jobs and problems. We explain what is going on, '
+        '<p>Print Assist Guide publishes free, written guides for common printer jobs and problems. We explain what is going on, '
         'give the steps in a sensible order, and say clearly when it is time to go to the printer’s maker.</p></div>\n'
         '<figure class="rv">%s</figure>\n</div></section>\n'
         '<section class="band"><div class="wrap two-col">\n'
         '<div class="rv" id="publisher"><h2>Who publishes this site</h2>'
-        '<p>Printer Explained is owned and published by %s. The publisher is responsible for every guide and every page on this website.</p>'
+        '<p>Print Assist Guide is owned and published by %s. The publisher is responsible for every guide and every page on this website.</p>'
         '<p class="pub-box cream">%s</p></div>\n'
         '<div class="rv" id="paid-for"><h2>How the site is paid for</h2>'
         '<p>The publisher pays for the writing, the photos and the hosting. The guides are free to read.</p>'
@@ -615,20 +615,20 @@ def about():
         '<li class="rv"><div class="std-card"><strong>Corrections are welcome</strong><span>Readers can report an error on the <a href="/contact/">contact page</a>. We check each report and fix the guide if it is wrong.</span></div></li>\n'
         '</ul>\n</div></section>\n'
         '<section class="not-do on-dark"><div class="wrap">\n<div class="not-do-copy rv"><h2 class="h2-s">What this site does not do</h2>'
-        '<p>We publish written guides and nothing else. If someone claiming to be from Printer Explained calls you or asks for money, it is not us.</p></div>\n'
+        '<p>We publish written guides and nothing else. If someone claiming to be from Print Assist Guide calls you or asks for money, it is not us.</p></div>\n'
         '<ul class="not-list rv"><li>No phone line or call-backs</li><li>No live chat and no help by email</li>'
         '<li>No remote access to your devices</li><li>No repairs, sales or paid plans</li>'
         '<li>No software or driver downloads</li><li>No connection to any printer maker</li></ul>\n'
         '</div></section>\n'
         '<section class="indep"><div class="wrap rv">\n<div class="indep-copy"><h2 class="h2-s">Independence</h2>'
-        '<p>Printer Explained is not affiliated with, approved by or paid by any printer manufacturer. We name brands only so that you can tell '
+        '<p>Print Assist Guide is not affiliated with, approved by or paid by any printer manufacturer. We name brands only so that you can tell '
         'whether a guide fits your printer. We never use their logos or colors.</p></div>\n'
         '<a class="btn btn-plum" href="/contact/">Suggest a guide</a>\n</div></section>\n'
         % (crumbs(("About", None)), img("about", "A woman working on a laptop in a bright living room", "(min-width: 1000px) 520px, 100vw", eager=True),
            T(PUB), publisher_block("Telephone: None. We do not take phone calls."))
     )
     page("/about/", "About the publisher",
-         "Who publishes Printer Explained, how the site is paid for, our editorial standards, what the site does not do, and our independence from printer makers.",
+         "Who publishes Print Assist Guide, how the site is paid for, our editorial standards, what the site does not do, and our independence from printer makers.",
          body, active="about")
 
 
@@ -669,11 +669,11 @@ def contact():
            publisher_block(), RESOURCES_PATH)
     )
     page("/contact/", "Suggest a guide or report an error",
-         "Suggest a new printer guide or report an error in one. Printer Explained does not give individual help by email, phone, chat or remote access.",
+         "Suggest a new printer guide or report an error in one. Print Assist Guide does not give individual help by email, phone, chat or remote access.",
          body, active="contact")
 
     page("/contact/thanks/", "Message sent",
-         "Thank you. Your message to Printer Explained has been sent. We read every message and use it to improve the guides.",
+         "Thank you. Your message to Print Assist Guide has been sent. We read every message and use it to improve the guides.",
          '<section class="simple"><div class="wrap">%s<h1 class="h1">Thank you. Your message has been sent.</h1>'
          '<p>We read every message. We cannot reply with individual help, but error reports are checked and good suggestions become new guides.</p>'
          '<div class="btn-row"><a class="btn btn-plum" href="/guides/">Browse the guides</a></div></div></section>\n'
@@ -681,7 +681,7 @@ def contact():
          active="contact", noindex=True)
 
     page("/contact/not-sent/", "Message not sent",
-         "Your message to Printer Explained was not sent. See the likely reasons and go back to the form to try again.",
+         "Your message to Print Assist Guide was not sent. See the likely reasons and go back to the form to try again.",
          '<section class="simple"><div class="wrap">%s<h1 class="h1">Your message was not sent</h1>'
          '<p>Nothing was sent. The likely reasons are:</p>'
          '<ul><li>The message box was empty or very short.</li>'
@@ -757,7 +757,7 @@ def legal_pages():
 
 def not_found():
     page("/404.html", "Page not found",
-         "That page is not on Printer Explained. Browse all 20 printer guides or go back to the home page.",
+         "That page is not on Print Assist Guide. Browse all 20 printer guides or go back to the home page.",
          '<section class="simple"><div class="wrap"><h1 class="h1">That page is not here</h1>'
          '<p>The address may be mistyped, or the page may have moved. These will get you back on track:</p>'
          '<ul><li><a href="/guides/">All 20 printer guides</a></li><li><a href="/#decoder">The message decoder</a></li>'

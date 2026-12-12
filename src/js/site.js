@@ -1,5 +1,5 @@
 /*
- * Printer Explained — the only script on this website.
+ * Print Assist Guide — the only script on this website.
  *
  * It does three small things and nothing else:
  *   1. Privacy choices: remembers "turn off personalized advertising".

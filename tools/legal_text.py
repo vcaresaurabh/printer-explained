@@ -14,13 +14,13 @@ states what the code actually does.
 def disclaimer(c):
     return {
         "title": "Disclaimer",
-        "desc": "Printer Explained publishes general written printer guides. It is independent of every printer maker, and you follow the guides at your own discretion.",
+        "desc": "Print Assist Guide publishes general written printer guides. It is independent of every printer maker, and you follow the guides at your own discretion.",
         "sub": "Effective %(effective)s · Published by %(pub)s" % c,
-        "glance": ("In short", "Printer Explained publishes general written guides. We are independent of every printer maker, we publish guides and nothing else, and you follow them at your own discretion."),
+        "glance": ("In short", "Print Assist Guide publishes general written guides. We are independent of every printer maker, we publish guides and nothing else, and you follow them at your own discretion."),
         "groups": [
             [
                 ("1. Information only", ["The guides on %(domain)s give general information about setting up printers and fixing common problems. They are not tailored to your device and are not professional advice for your situation." % c]),
-                ("2. Independent publisher", ["Printer Explained is not affiliated with, approved by, sponsored by or paid by any printer, computer or software company. Brand and product names are trademarks of their owners and are used only to say which devices a guide covers. We do not use their logos or brand colors."]),
+                ("2. Independent publisher", ["Print Assist Guide is not affiliated with, approved by, sponsored by or paid by any printer, computer or software company. Brand and product names are trademarks of their owners and are used only to say which devices a guide covers. We do not use their logos or brand colors."]),
                 ("3. What we do and do not do", ["We publish written guides, and that is all. We have no phone line, no chat, no email help and no remote-access offering, and we do not repair, sell or install anything. Messages sent through our contact form are used only to improve the guides."]),
                 ("4. Accuracy and differences between models", ["We check the Windows, macOS, iOS, Android and ChromeOS steps in each guide against those companies' own help pages before publishing, and we update a guide when we learn of a change. Printers, menus and software differ between models and versions, so a step may look different on your device. We cannot promise that every guide is complete, current or right for your printer."]),
             ],
@@ -28,7 +28,7 @@ def disclaimer(c):
                 ("5. Safety and warranty", ["Switch a printer off and unplug it before reaching inside. Never open sealed parts or covers that need tools. If a step would break a seal or might affect your warranty, stop and contact the manufacturer through its official website. You follow the guides at your own risk."]),
                 ("6. Links to other websites", ["We link to manufacturers' official websites and to help pages from the makers of operating systems. We do not control those sites and are not responsible for their content, downloads or privacy practices. We never host drivers or software ourselves."]),
                 ("7. How the site is paid for", ["The publisher pays for the site and buys ads on Google so that people can find it. We do not sell products, take payments, earn commission from links or accept money from manufacturers. See the [About page](/about/) for details."]),
-                ("8. Beware of paid \"help\"", ["We never phone readers, ask for payment or ask to connect to your computer. If anyone claims to be from Printer Explained and does any of these, it is not us. Close the page or hang up, and contact your printer maker through its official website.", "Questions about this disclaimer can be sent through the [contact page](/contact/)."]),
+                ("8. Beware of paid \"help\"", ["We never phone readers, ask for payment or ask to connect to your computer. If anyone claims to be from Print Assist Guide and does any of these, it is not us. Close the page or hang up, and contact your printer maker through its official website.", "Questions about this disclaimer can be sent through the [contact page](/contact/)."]),
             ],
         ],
     }
@@ -37,13 +37,13 @@ def disclaimer(c):
 def terms(c):
     return {
         "title": "Terms of Service",
-        "desc": "The terms for using Printer Explained: free written guides for personal use, followed at your own risk, from an independent publisher.",
+        "desc": "The terms for using Print Assist Guide: free written guides for personal use, followed at your own risk, from an independent publisher.",
         "sub": "Effective %(effective)s · Between you and %(pub)s" % c,
         "glance": ("In short", "Read and use the guides for free for your own needs. Do not copy them onto other sites. Follow them carefully and at your own risk."),
         "groups": [
             [
                 ("1. Agreeing to these terms", ["By using %(domain)s you agree to these terms, our [Privacy Policy](/privacy-policy/) and our [Disclaimer](/disclaimer/). If you do not agree, please do not use the site." % c]),
-                ("2. What the site is", ["Printer Explained is a free library of written guides about printers, published by %(pub)s. It is an independent publisher and is not connected to any printer maker." % c]),
+                ("2. What the site is", ["Print Assist Guide is a free library of written guides about printers, published by %(pub)s. It is an independent publisher and is not connected to any printer maker." % c]),
                 ("3. No individual help", ["We do not offer help by phone, chat, email or remote access, and we do not repair or sell anything. The contact form is only for suggesting guides and reporting errors. Sending a message does not create any service relationship."]),
                 ("4. Using the guides", ["You may read, print and share links to the guides for personal, non-commercial use. You may not copy, republish or sell the text, photos or design, or present them as your own, without our written permission."]),
             ],
@@ -64,7 +64,7 @@ def terms(c):
 def privacy(c):
     return {
         "title": "Privacy Policy",
-        "desc": "What Printer Explained collects and why: server logs, the contact form, and Google advertising tags that respect Global Privacy Control and an on-page opt-out.",
+        "desc": "What Print Assist Guide collects and why: server logs, the contact form, and Google advertising tags that respect Global Privacy Control and an on-page opt-out.",
         "sub": "Effective %(effective)s · Applies to %(domain)s" % c,
         "glance": ("At a glance", "No accounts and no payments. Our own code sets no cookies. Google's advertising tags load only if a tag container is switched on for this site, your browser is not sending a Global Privacy Control signal, and you have not turned personalized advertising off below. Contact messages are emailed to us and deleted within %(months)s months." % c),
         "groups_before": [

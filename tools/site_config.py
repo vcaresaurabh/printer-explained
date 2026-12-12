@@ -1,21 +1,21 @@
-"""Site settings for printerexplained.com.
+"""Site settings for printassistguide.com.
 
 Everything a person may need to change lives in this one file.
 After any change, run:  python3 tools/build.py  then  python3 tools/check.py
 """
 
 # ---------------------------------------------------------------- identity
-SITE_URL = "https://printerexplained.com"   # no trailing slash
-DOMAIN = "printerexplained.com"
-BRAND = "Printer Explained"
-CONTACT_EMAIL = "contact@printerexplained.com"
+SITE_URL = "https://printassistguide.com"   # no trailing slash
+DOMAIN = "printassistguide.com"
+BRAND = "Print Assist Guide"
+CONTACT_EMAIL = "contact@printassistguide.com"
 
 # The legal publisher. These two lines MUST be filled in before the site goes
 # live or any ad points at it. While either is empty the build prints a
 # bracketed placeholder, adds "noindex" to every page and check.py reports
 # "NOT READY TO GO LIVE".
-PUBLISHER_NAME = ""       # e.g. "Example Media LLC"
-PUBLISHER_ADDRESS = ""    # full postal address on one line
+PUBLISHER_NAME = "SHISHIR ALE"
+PUBLISHER_ADDRESS = "A 99, Near Bal Bharti Public School, Chander Nagar, Ghaziabad, Uttar Pradesh 201011, India"
 
 # ------------------------------------------------------------- advertising
 # Google Tag Manager container ID, e.g. "GTM-ABC1234".
@@ -34,7 +34,7 @@ COPYRIGHT_YEAR = "2026"
 # so they cannot drift apart. Change them here, never in the output files.
 MESSAGE_RETENTION_MONTHS = 12      # how long contact messages are kept
 FORM_MAX_PER_HOUR = 5              # contact form limit per visitor per hour
-OPT_OUT_STORAGE_KEY = "pe_ads_optout"   # the one item saved in the browser
+OPT_OUT_STORAGE_KEY = "pag_ads_optout"   # the one item saved in the browser
 
 # Countries where Google's tags start with storage "denied" (consent mode):
 # the European Economic Area, the United Kingdom and Switzerland.

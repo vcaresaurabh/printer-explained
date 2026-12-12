@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://printerexplained.com/sitemap.xml
+Sitemap: https://printassistguide.com/sitemap.xml

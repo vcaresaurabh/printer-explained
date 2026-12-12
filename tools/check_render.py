@@ -13,7 +13,7 @@ Content-Security-Policy header that .htaccess sends, and checks:
   * no console errors and no Content-Security-Policy violations
   * every section is at most about one screen tall (720px) at 1440x900
     and 1536x800
-  * no sideways scrolling on a 390px-wide phone
+  * no sideways scrolling on 390px, 360px and 320px-wide phones
   * with JavaScript switched off: content is visible and the menu, FAQs,
     guide filter, Windows/Mac switch and flip cards still work
 """
@@ -34,6 +34,7 @@ SECTION_LIMIT = 720      # target height of a section, in px
 SECTION_TOLERANCE = 24   # "about": a section up to 744px passes
 VIEWPORTS = [(1440, 900), (1536, 800)]
 PHONE = (390, 844)
+NARROW = [(390, 844), (360, 780), (320, 640)]   # phone widths checked for sideways scrolling
 
 failures = []
 notes = []
@@ -178,18 +179,19 @@ async def check_desktop(browser, base, url, shots):
 
 
 async def check_phone(browser, base, url, shots):
-    ctx = await browser.new_context(viewport={"width": PHONE[0], "height": PHONE[1]}, is_mobile=True, has_touch=True, device_scale_factor=2)
-    page = await ctx.new_page()
-    await page.goto(base + url, wait_until="load")
-    await page.evaluate(SCROLL_THROUGH)
-    o = await page.evaluate(OVERFLOW)
-    if o["scrollWidth"] > o["width"] + 1 or o["wide"]:
-        failures.append("%s @390px: sideways overflow (page %dpx wide in a %dpx screen) %s" % (url, o["scrollWidth"], o["width"], o["wide"]))
-    if shots:
-        await page.emulate_media(reduced_motion="reduce")
-        name = (url.strip("/").replace("/", "_") or "home") + "-phone.png"
-        await page.screenshot(path=str(Path(shots) / name), full_page=True)
-    await ctx.close()
+    for (w, h) in NARROW:
+        ctx = await browser.new_context(viewport={"width": w, "height": h}, is_mobile=True, has_touch=True, device_scale_factor=2)
+        page = await ctx.new_page()
+        await page.goto(base + url, wait_until="load")
+        await page.evaluate(SCROLL_THROUGH)
+        o = await page.evaluate(OVERFLOW)
+        if o["scrollWidth"] > o["width"] + 1 or o["wide"]:
+            failures.append("%s @%dpx: sideways overflow (page %dpx wide in a %dpx screen) %s" % (url, w, o["scrollWidth"], o["width"], o["wide"]))
+        if shots and (w, h) == PHONE:
+            await page.emulate_media(reduced_motion="reduce")
+            name = (url.strip("/").replace("/", "_") or "home") + "-phone.png"
+            await page.screenshot(path=str(Path(shots) / name), full_page=True)
+        await ctx.close()
 
 
 async def check_without_javascript(browser, base):
@@ -387,8 +389,8 @@ async def main():
         await browser.close()
     server.shutdown()
 
-    print("Opened %d pages at %s and %dx%d, with the site's Content-Security-Policy applied." % (
-        len(urls), ", ".join("%dx%d" % v for v in VIEWPORTS), PHONE[0], PHONE[1]))
+    print("Opened %d pages at %s and phone widths %s, with the site's Content-Security-Policy applied." % (
+        len(urls), ", ".join("%dx%d" % v for v in VIEWPORTS), ", ".join("%dpx" % v[0] for v in NARROW)))
     for n in notes:
         print("NOTE  " + n)
     if failures:
@@ -396,7 +398,7 @@ async def main():
         for f in failures:
             print("  - " + f)
         sys.exit(1)
-    print("PASS  no external requests, no console or CSP errors, section heights, 390px width, no-JavaScript use, opt-out and tag loader.")
+    print("PASS  no external requests, no console or CSP errors, section heights, phone widths, no-JavaScript use, opt-out and tag loader.")
     if args.axe:
         print("PASS  accessibility scan (axe, WCAG 2.1 A and AA): no violations on %d pages." % len(urls))
 

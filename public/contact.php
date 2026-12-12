@@ -1,6 +1,6 @@
 <?php
 /**
- * Printer Explained — contact form handler.
+ * Print Assist Guide — contact form handler.
  *
  * Receives the form on /contact/ and emails it to the publisher's mailbox.
  * It stores nothing except a short-lived counter used to limit spam:
@@ -14,9 +14,9 @@
 
 declare(strict_types=1);
 
-const TO_ADDRESS   = 'contact@printerexplained.com';
-const FROM_ADDRESS = 'contact@printerexplained.com';
-const SITE_NAME    = 'Printer Explained';
+const TO_ADDRESS   = 'contact@printassistguide.com';
+const FROM_ADDRESS = 'contact@printassistguide.com';
+const SITE_NAME    = 'Print Assist Guide';
 const MAX_PER_HOUR = 5;
 const WINDOW_SECONDS = 3600;
 
@@ -48,7 +48,7 @@ function clean_text(string $value, int $max): string
 /** A random value kept on the server so IP hashes cannot be reversed by guessing. */
 function rate_salt(string $dir): string
 {
-    $file = $dir . '/pe_rl_salt';
+    $file = $dir . '/pag_rl_salt';
     $salt = @file_get_contents($file);
     if (!is_string($salt) || strlen($salt) < 16) {
         $salt = bin2hex(random_bytes(16));
@@ -67,14 +67,14 @@ function under_rate_limit(): bool
     }
 
     // Remove counters older than one hour.
-    foreach (glob($dir . '/pe_rl_c_*') ?: [] as $old) {
+    foreach (glob($dir . '/pag_rl_c_*') ?: [] as $old) {
         if (is_file($old) && (time() - (int) filemtime($old)) > WINDOW_SECONDS) {
             @unlink($old);
         }
     }
 
     $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? 'unknown');
-    $file = $dir . '/pe_rl_c_' . hash('sha256', rate_salt($dir) . '|' . $ip);
+    $file = $dir . '/pag_rl_c_' . hash('sha256', rate_salt($dir) . '|' . $ip);
 
     $count = 0;
     if (is_file($file) && (time() - (int) filemtime($file)) <= WINDOW_SECONDS) {

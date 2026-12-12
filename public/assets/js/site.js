@@ -1,5 +1,5 @@
 /*
- * Printer Explained — the only script on this website.
+ * Print Assist Guide — the only script on this website.
  *
  * It does three small things and nothing else:
  *   1. Privacy choices: remembers "turn off personalized advertising".
@@ -16,7 +16,7 @@
   'use strict';
 
   var GTM_ID = '';                       // empty = no Google code is ever loaded
-  var OPT_OUT_KEY = 'pe_ads_optout';             // the one item this site saves in the browser
+  var OPT_OUT_KEY = 'pag_ads_optout';             // the one item this site saves in the browser
   // Countries where Google's tags start with storage denied: EEA, United Kingdom, Switzerland.
   var CONSENT_DENIED_REGIONS = [
     'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE',

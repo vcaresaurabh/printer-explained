@@ -1,8 +1,8 @@
-# Printer Explained — Apache settings. tools/build.py copies this file to
+# Print Assist Guide — Apache settings. tools/build.py copies this file to
 # public/.htaccess and fills in the domain.
 #
 # What it does, and nothing more:
-#   1. Sends every visitor to one address: https://printerexplained.com (a single redirect).
+#   1. Sends every visitor to one address: https://printassistguide.com (a single redirect).
 #   2. Adds security headers, including a Content Security Policy.
 #   3. Sets caching and compression.
 #
@@ -25,13 +25,13 @@ AddDefaultCharset UTF-8
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  RewriteCond %{HTTP_HOST} ^(www\.)?printerexplained\.com$ [NC]
+  RewriteCond %{HTTP_HOST} ^(www\.)?printassistguide\.com$ [NC]
   RewriteCond %{HTTPS} off
   RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
-  RewriteRule ^ https://printerexplained.com%{REQUEST_URI} [R=301,L]
+  RewriteRule ^ https://printassistguide.com%{REQUEST_URI} [R=301,L]
 
-  RewriteCond %{HTTP_HOST} ^www\.printerexplained\.com$ [NC]
-  RewriteRule ^ https://printerexplained.com%{REQUEST_URI} [R=301,L]
+  RewriteCond %{HTTP_HOST} ^www\.printassistguide\.com$ [NC]
+  RewriteRule ^ https://printassistguide.com%{REQUEST_URI} [R=301,L]
 </IfModule>
 
 # ----------------------------------------------------------------------------

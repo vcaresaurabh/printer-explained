@@ -35,7 +35,7 @@ RELEASE = "--release" in sys.argv
 
 PENDING = not (C.PUBLISHER_NAME.strip() and C.PUBLISHER_ADDRESS.strip())
 ALLOWED_PLACEHOLDERS = {"[PUBLISHER LEGAL NAME]", "[PUBLISHER ADDRESS]"} if PENDING else set()
-INDEPENDENCE = ("Printer Explained is an independent publisher of written guides. It is not affiliated with, "
+INDEPENDENCE = ("Print Assist Guide is an independent publisher of written guides. It is not affiliated with, "
                 "approved by or paid by any printer manufacturer.")
 
 # Wording that must never appear in visible text, even in a "we do not..." sentence.
